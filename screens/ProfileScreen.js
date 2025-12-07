@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, Image, StyleSheet, TouchableOpacity, ScrollView, ActivityIndicator } from 'react-native';
 import { useAuth } from '../context/AuthContext';
 import { Ionicons } from '@expo/vector-icons';
-import { PALETTE } from '../theme/colors';
+import { COLORS, PALETTE } from '../theme/colors';
 
 const ProfileScreen = ({ navigation }) => {
   const { user } = useAuth();

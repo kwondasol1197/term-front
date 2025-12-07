@@ -37,8 +37,21 @@ function HomeStack() {
     <Stack.Navigator>
       <Stack.Screen name="Home" component={HomeScreen} options={{ title: '홈' }} />
       <Stack.Screen name="MyRecipes" component={MyRecipesScreen} options={{ title: '내 레시피' }} />
+      <Stack.Screen name="FavoriteRecipes" component={FavoriteRecipesScreen} options={{ title: '좋아요' }} />
       <Stack.Screen name="RecipeDetail" component={RecipeDetailScreen} options={{ title: '레시피' }} />
       <Stack.Screen name="AddRecipe" component={AddRecipeScreen} options={{ title: '레시피 등록' }} />
+      <Stack.Screen name="EditProfile" component={EditProfileScreen} options={{ title: '개인 정보 수정' }} />
+    </Stack.Navigator>
+  );
+}
+
+function MyPageStack() {
+  return (
+    <Stack.Navigator>
+      <Stack.Screen name="MyPage" component={MyPageScreen} options={{ title: '마이페이지' }} />
+      <Stack.Screen name="MyRecipes" component={MyRecipesScreen} options={{ title: '내 레시피' }} />
+      <Stack.Screen name="FavoriteRecipes" component={FavoriteRecipesScreen} options={{ title: '좋아요' }} />
+      <Stack.Screen name="RecipeDetail" component={RecipeDetailScreen} options={{ title: '레시피' }} />
       <Stack.Screen name="EditProfile" component={EditProfileScreen} options={{ title: '개인 정보 수정' }} />
     </Stack.Navigator>
   );
@@ -69,7 +82,7 @@ function MainTabNavigator() {
       />
       <Tab.Screen 
         name="MyPageTab" 
-        component={MyPageScreen} 
+        component={MyPageStack} 
         options={{ title: '마이페이지' }} 
       />
     </Tab.Navigator>

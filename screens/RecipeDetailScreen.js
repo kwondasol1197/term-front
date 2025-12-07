@@ -4,7 +4,7 @@ import axios from 'axios';
 import { Ionicons } from '@expo/vector-icons';
 import { API_URL } from '../config';
 import { useAuth } from '../context/AuthContext';
-import { PALETTE } from '../theme/colors';
+import { COLORS, PALETTE } from '../theme/colors';
 
 const RecipeDetailScreen = ({ route, navigation }) => {
   const { recipeId } = route.params;

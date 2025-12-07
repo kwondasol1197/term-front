@@ -4,7 +4,7 @@ import axios from 'axios';
 import { API_URL } from '../config';
 import { useAuth } from '../context/AuthContext';
 import RecipeCard from '../components/RecipeCard';
-import { PALETTE } from '../theme/colors';
+import { COLORS, PALETTE } from '../theme/colors';
 
 const FavoriteRecipesScreen = ({ navigation }) => {
   const { user, isAuthenticated } = useAuth();

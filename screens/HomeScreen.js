@@ -5,7 +5,7 @@ import RecipeCard from '../components/RecipeCard';
 import { API_URL } from '../config';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../context/AuthContext';
-import { PALETTE } from '../theme/colors';
+import { COLORS, TYPOGRAPHY, SPACING, RADIUS, SHADOWS } from '../theme/colors';
 
 const HomeScreen = ({ navigation }) => {
   const { user, isAuthenticated, isLoading } = useAuth();
@@ -22,12 +22,12 @@ const HomeScreen = ({ navigation }) => {
           onPress={() => navigation.navigate(isAuthenticated ? 'AddRecipe' : 'Login')}
           style={styles.headerBtn}
         >
-          <Ionicons name="add-circle" size={26} color={PALETTE.accent} />
+          <Ionicons name="add-circle" size={26} color={COLORS.primary.main} />
         </TouchableOpacity>
       ),
       headerTitle: '레시피',
-      headerStyle: { backgroundColor: PALETTE.background },
-      headerTitleStyle: { color: PALETTE.text, fontWeight: '600' }
+      headerStyle: { backgroundColor: COLORS.background.primary },
+      headerTitleStyle: { color: COLORS.neutral.gray900, fontWeight: '600' }
     });
   }, [navigation, isAuthenticated]);
 
@@ -80,7 +80,7 @@ const HomeScreen = ({ navigation }) => {
   if (loading) {
     return (
       <View style={styles.loaderContainer}>
-        <ActivityIndicator size="large" color={PALETTE.mainButton} />
+        <ActivityIndicator size="large" color={COLORS.primary.main} />
       </View>
     );
   }
@@ -88,17 +88,17 @@ const HomeScreen = ({ navigation }) => {
   return (
     <View style={styles.container}>
       <View style={styles.searchContainer}>
-        <Ionicons name="search" size={20} color={PALETTE.textLight} style={styles.searchIcon} />
+        <Ionicons name="search" size={20} color={COLORS.neutral.gray500} style={styles.searchIcon} />
         <TextInput
           style={styles.searchInput}
           placeholder="레시피 검색..."
-          placeholderTextColor={PALETTE.muted}
+          placeholderTextColor={COLORS.neutral.gray400}
           value={searchQuery}
           onChangeText={handleSearch}
         />
         {searchQuery !== '' && (
           <TouchableOpacity onPress={() => handleSearch('')}>
-            <Ionicons name="close-circle" size={20} color={PALETTE.textLight} />
+            <Ionicons name="close-circle" size={20} color={COLORS.neutral.gray500} />
           </TouchableOpacity>
         )}
       </View>
@@ -119,7 +119,7 @@ const HomeScreen = ({ navigation }) => {
         />
       ) : (
         <View style={styles.emptyState}>
-          <Ionicons name="search-outline" size={56} color={PALETTE.muted} />
+          <Ionicons name="search-outline" size={56} color={COLORS.neutral.gray400} />
           <Text style={styles.emptyStateText}>
             {searchQuery ? `"${searchQuery}" 결과가 없습니다.` : '아직 레시피가 없습니다.'}
           </Text>
@@ -137,32 +137,32 @@ const HomeScreen = ({ navigation }) => {
 
 const styles = StyleSheet.create({
   headerBtn: { marginRight: 14 },
-  container: { flex: 1, backgroundColor: PALETTE.background },
+  container: { flex: 1, backgroundColor: COLORS.background.secondary },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: PALETTE.card,
-    borderRadius: 14,
-    margin: 16,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderWidth: 1,
-    borderColor: PALETTE.border
+    backgroundColor: COLORS.neutral.white,
+    borderRadius: RADIUS.lg,
+    margin: SPACING.md,
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.sm,
+    ...SHADOWS.sm,
   },
-  searchIcon: { marginRight: 10 },
-  searchInput: { flex: 1, fontSize: 15, color: PALETTE.text },
-  listContent: { padding: 16, paddingBottom: 30 },
-  loaderContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: PALETTE.background },
-  emptyState: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24 },
-  emptyStateText: { marginTop: 14, fontSize: 16, color: PALETTE.textLight, textAlign: 'center' },
+  searchIcon: { marginRight: SPACING.sm },
+  searchInput: { flex: 1, fontSize: TYPOGRAPHY.fontSize.base, color: COLORS.neutral.gray900 },
+  listContent: { padding: SPACING.md, paddingBottom: SPACING['2xl'] },
+  loaderContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: COLORS.background.primary },
+  emptyState: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: SPACING.xl },
+  emptyStateText: { marginTop: SPACING.md, fontSize: TYPOGRAPHY.fontSize.base, color: COLORS.neutral.gray600, textAlign: 'center' },
   emptyAction: {
-    backgroundColor: PALETTE.mainButton,
-    paddingHorizontal: 24,
-    paddingVertical: 14,
-    borderRadius: 24,
-    marginTop: 26
+    backgroundColor: COLORS.primary.main,
+    paddingHorizontal: SPACING.xl,
+    paddingVertical: SPACING.md,
+    borderRadius: RADIUS.full,
+    marginTop: SPACING.xl,
+    ...SHADOWS.md,
   },
-  emptyActionText: { color: '#FFF', fontWeight: '600', fontSize: 15 }
+  emptyActionText: { color: COLORS.neutral.white, fontWeight: TYPOGRAPHY.fontWeight.semiBold, fontSize: TYPOGRAPHY.fontSize.base }
 });
 
 export default HomeScreen;

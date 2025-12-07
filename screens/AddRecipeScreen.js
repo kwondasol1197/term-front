@@ -6,7 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../context/AuthContext';
 import { API_URL } from '../config';
 import axios from 'axios';
-import { PALETTE } from '../theme/colors';
+import { COLORS, PALETTE } from '../theme/colors';
 
 const AddRecipeScreen = ({ navigation }) => {
   const { user } = useAuth();
@@ -84,7 +84,7 @@ const AddRecipeScreen = ({ navigation }) => {
       await axios.post(`${API_URL}/api/recipes`, form, {
         headers: { 'Content-Type': 'multipart/form-data', 'x-auth-token': token }
       });
-      Alert.alert('성공', '등록 완료', [{ text: '확인', onPress: () => navigation.navigate('Home') }]);
+      Alert.alert('성공', '등록 완료', [{ text: '확인', onPress: () => navigation.goBack() }]);
       setTitle(''); setIngredients(['']); setSteps(['']); setCookingTime(''); setCategory(''); setTags(''); setImage(null);
     } catch (e) {
       Alert.alert('실패', e.response?.data?.message || '오류');
